@@ -1,6 +1,6 @@
 import React from 'react';
 import { Sparkles, MessageCircle, Shield, ArrowRight, Compass, Info } from 'lucide-react';
-import { SERVICES_DATA, PANDIT_INFO } from '../data/astrologyData';
+import { HOME_SERVICES_PREVIEW, PANDIT_INFO } from '../data/homeServicesData';
 import { ServiceCard } from './ServiceCard';
 import { ServiceItem } from '../types';
 import { useLanguage } from '../context/LanguageContext';
@@ -11,24 +11,12 @@ interface ServicesSectionProps {
   onNavigateServices?: () => void;
 }
 
-const SIX_MAIN_CATEGORY_IDS = [
-  'love-relationship',
-  'marriage',
-  'career',
-  'business',
-  'kundli-analysis',
-  'home-vastu',
-] as const;
-
 export const ServicesSection: React.FC<ServicesSectionProps> = ({
   onSelectService,
   onNavigateServices,
 }) => {
   const { t } = useLanguage();
-
-  const sixMainCategories = SIX_MAIN_CATEGORY_IDS
-    .map((id) => SERVICES_DATA.find((item) => item.id === id))
-    .filter((item): item is ServiceItem => Boolean(item));
+  const sixMainCategories = HOME_SERVICES_PREVIEW;
 
   return (
     <section id="services-preview" className="relative py-12 lg:py-16 bg-[#FAF8F3] border-b border-[#E7DED0] overflow-hidden">

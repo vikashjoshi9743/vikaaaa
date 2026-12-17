@@ -1,5 +1,6 @@
-import { ServiceItem, StepItem, TrustStatItem, WhyChooseItem, InstagramPost, VideoItem } from '../types';
-import { PORTRAIT_IMAGES } from './portraitVisuals';
+import { ServiceItem, StepItem, TrustStatItem, WhyChooseItem, InstagramPost } from '../types';
+import { WEBSITE_INFO, PANDIT_INFO } from './homeServicesData';
+export { WEBSITE_INFO, PANDIT_INFO };
 
 import serviceLoveRelImg from '../assets/images/service_love_rel.webp';
 import serviceMarriageImg from '../assets/images/service_marriage.webp';
@@ -22,31 +23,7 @@ import serviceLifeGuidanceImg from '../assets/images/service_life_guidance.webp'
 import servicePersonalConsultImg from '../assets/images/service_personal_consult.webp';
 import serviceGeneralAstroImg from '../assets/images/service_general_astro.webp';
 
-export const WEBSITE_INFO = {
-  brandName: "Love Astro Guide",
-  brandNameUpper: "LOVE ASTRO GUIDE",
-  domain: "https://loveastroguide.com",
-  tagline: "Love, Marriage, Career & Astrology Guidance",
-  taglineSubtitle: "Love • Marriage • Career • Life Guidance",
-  copyright: "© 2026 Love Astro Guide. All rights reserved.",
-};
-
-export const PANDIT_INFO = {
-  name: "पंडित सरवन जी",
-  nameEn: "PANDIT SARWAN JI",
-  location: "HARIDWAR",
-  locationHindi: "हरिद्वार, उत्तराखंड",
-  spiritualGreeting: "🙏 ॐ नमः शिवाय 🙏",
-  tagline: "Astro-Love, Career & Life Solution",
-  taglineCompact: "Astro-Love • Career • Life",
-  experienceBadge: "30+ YEARS OF EXPERIENCE",
-  experienceHindi: "30+ वर्षों का प्रामाणिक अनुभव",
-  phone: "7986877465",
-  whatsappUrl: "https://wa.me/917986877465",
-  email: "panditsarwan.11@gmail.com",
-  instagramHandle: "@pandit.sarwan.11",
-  instagramUrl: "https://www.instagram.com/pandit.sarwan.11",
-};
+// WEBSITE_INFO and PANDIT_INFO are imported and re-exported from ./homeServicesData above
 
 export const TRUST_STATS: TrustStatItem[] = [
   {
@@ -497,73 +474,4 @@ export const WHY_CHOOSE_POINTS: WhyChooseItem[] = [
 ];
 
 export const MOCK_INSTAGRAM_POSTS: InstagramPost[] = [];
-
-export const ASTROLOGY_VIDEOS: VideoItem[] = [
-  {
-    id: "video-1",
-    number: "01",
-    title: "वैदिक ज्योतिष",
-    subtitle: "ज्ञान • परंपरा • मार्गदर्शन",
-    category: "VEDIC KNOWLEDGE",
-    description: "प्राचीन वैदिक ज्योतिष, नक्षत्र और ब्रह्मांडीय ऊर्जा का गहरा परिप्रेक्ष्य।",
-    visualDesc: "Representation visual beside a traditional Kundli chart.",
-    thumbnailUrl: PORTRAIT_IMAGES.vedicAstrology,
-    duration: "Visual Story",
-  },
-  {
-    id: "video-2",
-    number: "02",
-    title: "कुंडली विश्लेषण",
-    subtitle: "अपनी जन्म कुंडली को समझें",
-    category: "KUNDLI",
-    description: "12 भाव, 9 ग्रह और नक्षत्रों के प्रभाव का वैदिक दृष्टिकोण से अध्ययन।",
-    visualDesc: "Representation visual of Kundli consultation study.",
-    thumbnailUrl: PORTRAIT_IMAGES.kundliConsult,
-    duration: "Visual Story",
-  },
-  {
-    id: "video-3",
-    number: "03",
-    title: "वास्तु परामर्श",
-    subtitle: "घर और कार्यस्थल के लिए मार्गदर्शन",
-    category: "VASTU",
-    description: "पंचतत्व और दिशाओं के संतुलन से सकारात्मक ऊर्जा का संचार।",
-    visualDesc: "Representation visual of Vastu balance principles.",
-    thumbnailUrl: PORTRAIT_IMAGES.vastuExpert,
-    duration: "Visual Story",
-  },
-  {
-    id: "video-4",
-    number: "04",
-    title: "राशि और ग्रह",
-    subtitle: "ज्योतिषीय दृष्टिकोण से समझें",
-    category: "GRAH & RASHI",
-    description: "12 राशियों और नवग्रहों की चाल व उनका मानवीय जीवन पर प्रभाव।",
-    visualDesc: "Representation visual of Sanskrit manuscripts and planetary study.",
-    thumbnailUrl: PORTRAIT_IMAGES.spiritualScholar,
-    duration: "Visual Story",
-  },
-  {
-    id: "video-5",
-    number: "05",
-    title: "विवाह एवं Relationship",
-    subtitle: "रिश्तों को समझने की एक नई दृष्टि",
-    category: "RELATIONSHIP",
-    description: "आपसी तालमेल, गुण मिलान और वैवाहिक जीवन में संतुलन का ज्योतिषीय अवलोकन।",
-    visualDesc: "Representation visual of marriage compatibility guidance.",
-    thumbnailUrl: PORTRAIT_IMAGES.relationshipConsult,
-    duration: "Visual Story",
-  },
-  {
-    id: "video-6",
-    number: "06",
-    title: "जीवन मार्गदर्शन",
-    subtitle: "ज्ञान और अनुभव से एक व्यापक दृष्टिकोण",
-    category: "LIFE GUIDANCE",
-    description: "शास्त्रीय ज्ञान और अनुभव के संगम से जीवन के महत्वपूर्ण निर्णयों में स्पष्टता।",
-    visualDesc: "Representation visual of life decision consultation.",
-    thumbnailUrl: PORTRAIT_IMAGES.lifeGuidance,
-    duration: "Visual Story",
-  },
-];
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Phone, Mail, Instagram, MapPin, Heart, Shield, Sparkles, MessageSquare, ArrowRight } from 'lucide-react';
-import { PANDIT_INFO, WEBSITE_INFO } from '../data/astrologyData';
+import { PANDIT_INFO, WEBSITE_INFO } from '../data/homeServicesData';
 import { AppRoute } from './Navbar';
 import { useLanguage } from '../context/LanguageContext';
 

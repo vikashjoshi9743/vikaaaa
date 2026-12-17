@@ -20,7 +20,7 @@ import {
   RotateCcw,
   Trash2,
 } from 'lucide-react';
-import { PANDIT_INFO } from '../data/astrologyData';
+import { PANDIT_INFO } from '../data/homeServicesData';
 import { generateWhatsAppMessage, buildWhatsAppUrl } from '../utils/whatsappHelper';
 import { useLanguage } from '../context/LanguageContext';
 import { AmbientBackdrop } from './AmbientBackdrop';

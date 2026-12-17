@@ -233,6 +233,7 @@ async function run(): Promise<void> {
 
   try {
     const seoMod = await vite.ssrLoadModule('/src/utils/seo.ts');
+    const seoDynamicMod = await vite.ssrLoadModule('/src/utils/seoDynamic.ts');
     const routingMod = await vite.ssrLoadModule('/src/utils/routing.ts');
     const servicesMod = await vite.ssrLoadModule('/src/data/serviceDetailsData.ts');
     const blogMod = await vite.ssrLoadModule('/src/data/blogData.ts');
@@ -241,10 +242,12 @@ async function run(): Promise<void> {
     const {
       BASE_URL,
       STATIC_ROUTE_METADATA,
-      getServiceDetailSEO,
-      getBlogDetailSEO,
       getGlobalStructuredData,
     } = seoMod;
+    const {
+      getServiceDetailSEO,
+      getBlogDetailSEO,
+    } = seoDynamicMod;
     const { getRouteIdentity } = routingMod;
     const { SERVICE_DETAILS_MAP } = servicesMod;
     const { BLOG_POSTS_MAP } = blogMod;

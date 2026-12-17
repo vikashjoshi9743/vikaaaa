@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { MessageSquare, Phone, X, ChevronUp, Sparkles, ShieldCheck } from 'lucide-react';
-import { PANDIT_INFO } from '../data/astrologyData';
+import { PANDIT_INFO } from '../data/homeServicesData';
 import { useLanguage } from '../context/LanguageContext';
 
 interface FloatingActionWidgetProps {

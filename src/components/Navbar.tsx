@@ -18,7 +18,7 @@ import {
   Globe,
   Check,
 } from 'lucide-react';
-import { PANDIT_INFO, WEBSITE_INFO } from '../data/astrologyData';
+import { PANDIT_INFO, WEBSITE_INFO } from '../data/homeServicesData';
 import { MASTER_SERVICE_CATEGORIES } from '../data/categoriesData';
 import { useLanguage, LANGUAGE_OPTIONS } from '../context/LanguageContext';
 

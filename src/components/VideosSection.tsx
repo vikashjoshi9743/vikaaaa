@@ -9,7 +9,7 @@ import {
   Eye
 } from 'lucide-react';
 import { VideoItem } from '../types';
-import { ASTROLOGY_VIDEOS } from '../data/astrologyData';
+import { ASTROLOGY_VIDEOS } from '../data/astrologyVideosData';
 
 interface VideosSectionProps {
   onOpenConsultation?: (topic?: string) => void;

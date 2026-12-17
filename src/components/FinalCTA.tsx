@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowRight, MessageSquare, Sparkles } from 'lucide-react';
-import { PANDIT_INFO } from '../data/astrologyData';
+import { PANDIT_INFO } from '../data/homeServicesData';
 import { useLanguage } from '../context/LanguageContext';
 import { AmbientBackdrop } from './AmbientBackdrop';
 

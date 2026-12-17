@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowRight, MessageSquare, Award, Sparkles, ShieldCheck, BookOpen, GraduationCap, MapPin } from 'lucide-react';
-import { PANDIT_INFO } from '../data/astrologyData';
+import { PANDIT_INFO } from '../data/homeServicesData';
 import { useLanguage } from '../context/LanguageContext';
 import { AmbientBackdrop } from './AmbientBackdrop';
 import heroHd1_640 from '../assets/images/hero_hd_1_640.webp';

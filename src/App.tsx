@@ -30,8 +30,7 @@ const PrivacyPage = React.lazy(() => import('./pages/PrivacyPage').then(m => ({ 
 const TermsPage = React.lazy(() => import('./pages/TermsPage').then(m => ({ default: m.TermsPage })));
 
 import { ServiceItem, ConsultationSubmission } from './types';
-import { SERVICE_DETAILS_MAP } from './data/serviceDetailsData';
-import { updateSEO, STATIC_ROUTE_METADATA, getServiceDetailSEO, getBlogDetailSEO } from './utils/seo';
+import { updateSEO, STATIC_ROUTE_METADATA } from './utils/seo';
 import { initAnalytics, trackWhatsAppClick, trackPhoneClick } from './utils/analytics';
 import { LanguageProvider } from './context/LanguageContext';
 import { AppRoute, parseLocation, routeToPath } from './utils/routing';
@@ -105,55 +104,24 @@ export default function App({ initialPath }: { initialPath?: string } = {}) {
     return () => document.removeEventListener('click', handleOutboundClick);
   }, []);
 
-  // Background idle prefetch for main route chunks so nav & CTA clicks open instantaneously
-  useEffect(() => {
-    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    if (conn?.saveData) return;
-
-    const prefetchRoutes = () => {
-      void Promise.allSettled([
-        import('./pages/ServicesPage'),
-        import('./pages/ConsultationPage'),
-        import('./pages/KundliPage'),
-        import('./pages/AboutPage'),
-        import('./pages/ContactPage'),
-        import('./pages/RashifalPage'),
-        import('./pages/ServiceDetailPage'),
-        import('./pages/TestimonialsPage'),
-        import('./pages/BlogPage'),
-      ]);
-    };
-
-    const win = window as Window & {
-      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-      cancelIdleCallback?: (id: number) => void;
-    };
-
-    if (typeof win.requestIdleCallback === 'function') {
-      const idleId = win.requestIdleCallback(prefetchRoutes, { timeout: 2000 });
-      return () => {
-        if (typeof win.cancelIdleCallback === 'function') {
-          win.cancelIdleCallback(idleId);
-        }
-      };
-    }
-
-    const timer = window.setTimeout(prefetchRoutes, 1200);
-    return () => window.clearTimeout(timer);
-  }, []);
-
   // Dynamic SEO Synchronization across all routes, blog posts, and service details
   useEffect(() => {
+    let cancelled = false;
     if (currentRoute === 'service-detail') {
-      const serviceSEO = getServiceDetailSEO(activeServiceSlug);
-      updateSEO(serviceSEO);
+      import('./utils/seoDynamic').then(({ getServiceDetailSEO }) => {
+        if (!cancelled) updateSEO(getServiceDetailSEO(activeServiceSlug));
+      });
     } else if (currentRoute === 'blog-detail') {
-      const blogSEO = getBlogDetailSEO(activeBlogSlug);
-      updateSEO(blogSEO);
+      import('./utils/seoDynamic').then(({ getBlogDetailSEO }) => {
+        if (!cancelled) updateSEO(getBlogDetailSEO(activeBlogSlug));
+      });
     } else {
       const meta = STATIC_ROUTE_METADATA[currentRoute] || STATIC_ROUTE_METADATA.home;
       updateSEO(meta);
     }
+    return () => {
+      cancelled = true;
+    };
   }, [currentRoute, activeServiceSlug, activeBlogSlug]);
 
   // Standard safe multi-route navigation updating browser URL & forcing scroll=0
